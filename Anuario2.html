@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anuario Escolar - Grupo 6102</title>
+    <style>
+        /* --- PALETA DE COLORES Y FUENTES (Elegante Negro y Dorado) --- */
+        :root {
+            --negro: #111111;
+            --negro-suave: #222222;
+            --dorado: #D4AF37;
+            --dorado-claro: #F3E5AB;
+            --fondo: #F8F9FA;
+            --blanco: #FFFFFF;
+            --texto-oscuro: #333333;
+            --texto-claro: #666666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--fondo);
+            color: var(--texto-oscuro);
+        }
+
+        /* --- ENCABEZADO Y NAVEGACIÓN --- */
+        header {
+            background-color: var(--negro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 50px 20px;
+            border-bottom: 5px solid var(--dorado);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            color: var(--dorado);
+            font-size: 1.3em;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        nav {
+            background-color: var(--dorado);
+            display: flex;
+            justify-content: center;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: var(--negro);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: color 0.3s, transform 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--blanco);
+            transform: scale(1.05);
+        }
+
+        /* --- BANNERS DE FRASES --- */
+        .frase-banner {
+            background-color: var(--negro-suave);
+            color: var(--dorado);
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 1.8em;
+            font-style: italic;
+            font-weight: 300;
+            border-top: 2px solid var(--dorado);
+            border-bottom: 2px solid var(--dorado);
+        }
+
+        .frase-banner p {
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+        
+        .autor-frase {
+            display: block;
+            font-size: 0.6em;
+            color: var(--blanco);
+            margin-top: 15px;
+            font-style: normal;
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--negro);
+            font-size: 2.2em;
+            margin-bottom: 50px;
+            border-bottom: 3px solid var(--dorado);
+            display: inline-block;
+            padding-bottom: 10px;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- TARJETAS (Común para Alumnos y Profesores) --- */
+        .grid-tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .tarjeta {
+            background-color: var(--blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+            border: 1px solid #eaeaea;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(212, 175, 55, 0.2); /* Sombra dorada suave al pasar el mouse */
+            border-color: var(--dorado);
+        }
+
+        .foto-perfil {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background-color: #eeeeee;
+            color: transparent;
+            border-bottom: 4px solid var(--dorado);
+        }
+
+        .info-perfil {
+            padding: 15px 20px;
+        }
+
+        .info-perfil h3 {
+            margin: 10px 0;
+            color: var(--negro);
+            font-size: 1.3em;
+        }
+
+        .datos {
+            font-size: 0.95em;
+            color: var(--texto-claro);
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .datos p {
+            margin: 8px 0;
+        }
+
+        .datos strong {
+            color: var(--negro);
+        }
+
+        /* --- FOTOS GRUPALES --- */
+        .grid-grupales {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .foto-grupal {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            background-color: #dddddd;
+            border: 2px solid var(--dorado);
+        }
+
+        /* --- VIDEO --- */
+        .contenedor-video {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        iframe {
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            background-color: #dddddd;
+            border: 3px solid var(--dorado);
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            background-color: var(--negro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 5px solid var(--dorado);
+        }
+        
+        footer p {
+            margin: 0;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Anuario Escolar</h1>
+        <p>Generación - Grupo 6102</p>
+    </header>
+
+    <nav>
+        <a href="#profesores">Profesores</a>
+        <a href="#alumnos">Nuestra Clase</a>
+        <a href="#grupales">Fotos Grupales</a>
+        <a href="#video">Video</a>
+    </nav>
+
+    <div class="frase-banner">
+        <p>"Los grandes logros de cualquier persona generalmente dependen de muchas manos, corazones y mentes."
+            <span class="autor-frase">— Walt Disney</span>
+        </p>
+    </div>
+
+    <section id="profesores">
+        <h2>Nuestros Profesores</h2>
+        <div class="grid-tarjetas">
+            
+            <div class="tarjeta">
+                <img src="Profesor1.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Prof. Mario Martinez Martinez</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong> Matemáticas</p>
+                        <p><strong>Mensaje:</strong> "Nunca dejen de aprender."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Profesor2.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Prof. Jose Augusto Hernandez</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong> Orientacion / Humaninades</p>
+                        <p><strong>Mensaje:</strong> "Las palabras crean mundos."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Profesor3.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Prof. Rafael Arista Melgajero</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong> Derecho / Economia</p>
+                        <p><strong>Mensaje:</strong> "Conozcan su pasado para forjar su futuro."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Profesor4.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Prof. Roberto Alonso Rodríguez</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong>
+                        Capacitacion</p>
+                        <p><strong>Mensaje:</strong> "Sean el catalizador del cambio."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Profesor5.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Prof. Antonio Sosa Hurtado</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong> Energia</p>
+                        <p><strong>Mensaje:</strong> "The world is yours, go explore it."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Profesor6.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Profa. Rocio Ramirez Rodriguez</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong> Literatura</p>
+                        <p><strong>Mensaje:</strong> "Programen su propio destino."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Profesor7.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Profa. Arminda Dorantes Fuentes</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong> Conciencia Historica</p>
+                        <p><strong>Mensaje:</strong> "Mente sana en cuerpo sano."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Profesor8.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Profa. Martha Monroy Basilio</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong> Biologia</p>
+                        <p><strong>Mensaje:</strong> "Pinten su vida con los mejores colores."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Profesor9.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Profa. Vianey Reynoso Andablo</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong> Capacitacion</p>
+                        <p><strong>Mensaje:</strong> "Toda acción tiene una reacción, actúen bien."</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Profesor10.jpg" alt="Foto Profesor" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Profa. Angelina Ortega Trejo</h3>
+                    <div class="datos">
+                        <p><strong>Materia:</strong> Ingles</p>
+                        <p><strong>Mensaje:</strong> "Crean siempre en ustedes mismos."</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="alumnos">
+        <h2>Nuestra Clase</h2>
+        <div class="grid-tarjetas">
+
+            <div class="tarjeta">
+                <img src="Foto Erick.jpg" alt="Foto Erick" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Erick Aparicio De Lucio</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 2 de junio de 2008</p>
+                        <p><strong>Color favorito:</strong> Verde</p>
+                        <p><strong>Meta:</strong> Finanzas (Ser millonario)</p>
+                        <p><strong>Pasatiempo:</strong> Superarse</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Gerardo.jpg" alt="Foto Gerardo" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Gerardo Ismael Arteaga Chávez</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 5 de agosto de 2008</p>
+                        <p><strong>Color favorito:</strong> Verde militar</p>
+                        <p><strong>Meta:</strong> Ingeniería (Llegar a la meta)</p>
+                        <p><strong>Pasatiempo:</strong> Trabajar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Yasmin.jpg" alt="Foto Yasmin" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Yasmin Camargo Hernández</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 15 de marzo de 2008</p>
+                        <p><strong>Color favorito:</strong> Negro y blanco</p>
+                        <p><strong>Meta:</strong> Nutrición (Ser alguien en la vida)</p>
+                        <p><strong>Pasatiempo:</strong> Hacer ejercicio</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Jose Eduardo.jpg" alt="Foto Jose Eduardo" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>José Eduardo Cervantes Ibarra</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 17 de junio de 2008</p>
+                        <p><strong>Color favorito:</strong> Verde</p>
+                        <p><strong>Meta:</strong> Veterinario (Cumplir su carrera)</p>
+                        <p><strong>Pasatiempo:</strong> Montar toros</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Nathaly.jpg" alt="Foto Nathaly" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Nathaly Ximena Coria Rangel</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 22 de febrero de 2008</p>
+                        <p><strong>Color favorito:</strong> Rosa</p>
+                        <p><strong>Meta:</strong> Enfermería (Terminar la carrera)</p>
+                        <p><strong>Pasatiempo:</strong> Dormir</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Cynthia.jpg" alt="Foto Cynthia" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Cynthia Cruz Hernández</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 4 de diciembre de 2008</p>
+                        <p><strong>Color favorito:</strong> Rosa</p>
+                        <p><strong>Meta:</strong> Militar (Tener una carrera)</p>
+                        <p><strong>Pasatiempo:</strong> Escuchar música</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Emmanuel.jpg" alt="Foto Emmanuel" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Emmanuel De Lucio Granados</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 7 de abril de 2008</p>
+                        <p><strong>Color favorito:</strong> Azul</p>
+                        <p><strong>Meta:</strong> Ingeniero industrial (Acabar su carrera)</p>
+                        <p><strong>Pasatiempo:</strong> Jugar futbol</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Lisandro.jpg" alt="Foto Lisandro" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Lisandro Leonel Díaz León</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 8 de diciembre de 2008</p>
+                        <p><strong>Color favorito:</strong> Rojo</p>
+                        <p><strong>Meta:</strong> Gastronomía (Viajar E.U.)</p>
+                        <p><strong>Pasatiempo:</strong> Trabajar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Zoe.jpg" alt="Foto Zoe" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Zoe Abigail Ferreyra Meneses</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> [No proporcionado]</p>
+                        <p><strong>Color favorito:</strong> [No proporcionado]</p>
+                        <p><strong>Meta:</strong> [No proporcionado]</p>
+                        <p><strong>Pasatiempo:</strong> [No proporcionado]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Yesica.jpg" alt="Foto Yesica" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Yesica Garcia Rojas</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 25 de mayo de 2008</p>
+                        <p><strong>Color favorito:</strong> Morado y negro</p>
+                        <p><strong>Meta:</strong> Ing. aeronáutica (Estudiar biología marina)</p>
+                        <p><strong>Pasatiempo:</strong> Jugar futbol, natación</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Irlanda.jpg" alt="Foto Irlanda" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Irlanda Adalery García Vázquez</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 24 de marzo de 2008</p>
+                        <p><strong>Color favorito:</strong> Rojo y negro</p>
+                        <p><strong>Meta:</strong> Idiomas (Tener una carrera)</p>
+                        <p><strong>Pasatiempo:</strong> Escuchar música</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Juan.jpg" alt="Foto Juan" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Juan José Granados Trejo</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 1 de diciembre de 2008</p>
+                        <p><strong>Color favorito:</strong> Negro</p>
+                        <p><strong>Meta:</strong> Nutrición (Acabar carrera)</p>
+                        <p><strong>Pasatiempo:</strong> Ir al gym</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Cesar.jpg" alt="Foto Cesar" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>César Luis Hernández Chávez</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 11 de mayo de 2008</p>
+                        <p><strong>Color favorito:</strong> Morado</p>
+                        <p><strong>Meta:</strong> Mecánica (Tener carro deportivo)</p>
+                        <p><strong>Pasatiempo:</strong> Cocinar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Brayan.jpg" alt="Foto Brayan" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Brayan Yair Hernández Soto</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 29 de septiembre de 2008</p>
+                        <p><strong>Color favorito:</strong> Negro</p>
+                        <p><strong>Meta:</strong> Gastronomía (Terminar universidad)</p>
+                        <p><strong>Pasatiempo:</strong> Salir con su novia</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Miriam.jpg" alt="Foto Miriam" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Miriam Iturbide Martínez</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 4 de noviembre de 2008</p>
+                        <p><strong>Color favorito:</strong> Café</p>
+                        <p><strong>Meta:</strong> Militar (Ser militar)</p>
+                        <p><strong>Pasatiempo:</strong> Ver series</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Ian.jpg" alt="Foto Ian" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Ian Ramiro López Simón</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 28 de diciembre de 2008</p>
+                        <p><strong>Color favorito:</strong> Azul</p>
+                        <p><strong>Meta:</strong> Programación (Tener una casa)</p>
+                        <p><strong>Pasatiempo:</strong> Jugar juegos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Aranza.jpg" alt="Foto Aranza" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Aranza Lugardo Cortes</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 10 de mayo de 2008</p>
+                        <p><strong>Color favorito:</strong> Azul</p>
+                        <p><strong>Meta:</strong> Animación 2D (Tener casa y carro)</p>
+                        <p><strong>Pasatiempo:</strong> Dibujar</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Dana.jpg" alt="Foto Dana" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Dana Alexandra Melendez Cureño</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 19 de octubre de 2008</p>
+                        <p><strong>Color favorito:</strong> Lila, azul marino</p>
+                        <p><strong>Meta:</strong> Ing. agrónoma / Fisioterapia (Conocer países)</p>
+                        <p><strong>Pasatiempo:</strong> Jugar futbol</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Ximena.jpg" alt="Foto Ximena" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Geraldine Ximena Moreno Velázquez</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> [No proporcionado]</p>
+                        <p><strong>Color favorito:</strong> [No proporcionado]</p>
+                        <p><strong>Meta:</strong> [No proporcionado]</p>
+                        <p><strong>Pasatiempo:</strong> [No proporcionado]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Diana.jpg" alt="Foto Diana" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Diana Valentina Neri Santiago</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 12 de marzo de 2008</p>
+                        <p><strong>Color favorito:</strong> Rosa</p>
+                        <p><strong>Meta:</strong> Enfermería (Tener un carro)</p>
+                        <p><strong>Pasatiempo:</strong> Pasar tiempo en familia</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Fernando.jpg" alt="Foto Fernando" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Fernando Ochoa Pacheco</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 1 de octubre de 2008</p>
+                        <p><strong>Color favorito:</strong> Café</p>
+                        <p><strong>Meta:</strong> Medicina (Ser médico)</p>
+                        <p><strong>Pasatiempo:</strong> Escuchar música</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Kelly.jpg" alt="Foto Kelly" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Kelly Sarahi Olmedo Abasolo</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 22 de diciembre de 2008</p>
+                        <p><strong>Color favorito:</strong> Rojo</p>
+                        <p><strong>Meta:</strong> Ingeniería mecánica (Terminar la carrera)</p>
+                        <p><strong>Pasatiempo:</strong> Jugar basquet</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Jose.jpg" alt="Foto Jose" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>José De Jesús Osorio González</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 12 de febrero de 2007</p>
+                        <p><strong>Color favorito:</strong> Azul</p>
+                        <p><strong>Meta:</strong> Administración (Tener una casa)</p>
+                        <p><strong>Pasatiempo:</strong> Jugar futbol</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Dafne.jpg" alt="Foto Dafne" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Dafne Citlali Pérez Francisco</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 18 de marzo de 2008</p>
+                        <p><strong>Color favorito:</strong> Rosa</p>
+                        <p><strong>Meta:</strong> Psicología (Terminar la carrera)</p>
+                        <p><strong>Pasatiempo:</strong> Ver la F1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Luis.jpg" alt="Foto Luis" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Luis Gerardo Pineda Cruz</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> [No proporcionado]</p>
+                        <p><strong>Color favorito:</strong> [No proporcionado]</p>
+                        <p><strong>Meta:</strong> [No proporcionado]</p>
+                        <p><strong>Pasatiempo:</strong> [No proporcionado]</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Marvin.jpg" alt="Foto Marvin" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Marvin Imanol Pineda Rosales</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 30 de junio de 2008</p>
+                        <p><strong>Color favorito:</strong> Rojo</p>
+                        <p><strong>Meta:</strong> Mecánica automotriz (Ser alguien en la vida)</p>
+                        <p><strong>Pasatiempo:</strong> Manejar moto</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Jehieli.jpg" alt="Foto Jehieli" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Jehieli Pineda Santiago</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 22 de abril de 2008</p>
+                        <p><strong>Color favorito:</strong> Rosa claro</p>
+                        <p><strong>Meta:</strong> Derecho (Ser una mujer virtuosa)</p>
+                        <p><strong>Pasatiempo:</strong> Tocar instrumentos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Asdrubal.jpg" alt="Foto Asdrubal" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Asdrubal Rodríguez Evia</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 18 de mayo de 2008</p>
+                        <p><strong>Color favorito:</strong> Verde</p>
+                        <p><strong>Meta:</strong> Finanzas (Tener trabajo)</p>
+                        <p><strong>Pasatiempo:</strong> Manejar moto</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Carlos.jpg" alt="Foto Carlos" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Carlos Valentín Santiago Flores</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 9 de septiembre de 2008</p>
+                        <p><strong>Color favorito:</strong> Negro</p>
+                        <p><strong>Meta:</strong> Mecánica (Ninguna)</p>
+                        <p><strong>Pasatiempo:</strong> Dormir</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tarjeta">
+                <img src="Foto Elizabeth.jpg" alt="Foto Elizabeth" class="foto-perfil">
+                <div class="info-perfil">
+                    <h3>Elizabeth Vargas Hernández</h3>
+                    <div class="datos">
+                        <p><strong>Cumpleaños:</strong> 14 de mayo de 2008</p>
+                        <p><strong>Color favorito:</strong> Rosa y blanco</p>
+                        <p><strong>Meta:</strong> Militar (Tener mucho dinero)</p>
+                        <p><strong>Pasatiempo:</strong> Bailar y cantar</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="grupales">
+        <h2>Fotos Grupales</h2>
+        <div class="grid-grupales">
+            <img src="Foto Grupal 1.jpg" alt="Foto Grupal 1" class="foto-grupal">
+            <img src="Foto Grupal 2.jpg" alt="Foto Grupal 2" class="foto-grupal">
+            <img src="Foto Grupal 3.jpg" alt="Foto Grupal 3" class="foto-grupal">
+        </div>
+    </section>
+
+    <section id="video">
+        <h2>Video de Despedida</h2>
+        <div class="contenedor-video">
+            <iframe src="Video de generación.mp4" title="Video de generación" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <div class="frase-banner">
+        <p>"No lloren porque terminó, sonrían porque sucedió. Los recuerdos que construimos juntos vivirán para siempre."</p>
+    </div>
+
+    <footer>
+        <p>¡Mucho éxito en todo lo que viene, <strong>Generación 6102</strong>!</p>
+    </footer>
+
+</body>
+</html>
